@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>منيو مطعم العز</title>
+<meta name="claude:search" content="منيو إلكتروني لمطعم العز بالعربية يتفتح من الموبايل، فيه الأصناف والأسعار بالجنيه، وتقدر تختار طلبك وتبعته على واتساب مع بيانات الدفع. صاحب المطعم يقدر يعدّل الأسعار من الصفحة نفسها. اسمه كمان قائمة طعام أو مينيو أو طلب أونلاين.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Lalezar&display=swap">
+<style id="appcss">body{margin:0}
+/* Layout: بانر أحمر بالاسم والبحث، شريط أقسام ثابت، قوائم أسعار بصورة جنب كل صنف، سلة سفلية وورقة طلب، ووضع تعديل لصاحب المحل. */
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --fg:#16201c; --muted:#5c6a64; --line:#dce3df;
+  --accent:#b3261e; --accent-fg:#ffffff; --hero:#a62419; --hero-fg:#ffffff; --saffron:#f0b429; --chip:#e5ebe8;
+  --ok:#1f7a4d; --danger:#b3261e;
+  --font-display:'Lalezar','Cairo',system-ui,sans-serif;
+  --font-body:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101517; --surface:#182024; --fg:#edf1ef; --muted:#9aa9a2; --line:#2a3338;
+    --accent:#ff7a66; --accent-fg:#1a0d0a; --hero:#7e1d15; --chip:#212b30; --ok:#5fd08f; --danger:#ff7a66; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101517; --surface:#182024; --fg:#edf1ef; --muted:#9aa9a2; --line:#2a3338;
+  --accent:#ff7a66; --accent-fg:#1a0d0a; --hero:#7e1d15; --chip:#212b30; --ok:#5fd08f; --danger:#ff7a66; color-scheme:dark;
+}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button{font-family:inherit}
+.app{min-height:100%}
+.in{max-width:640px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.hero{background:var(--hero);color:var(--hero-fg);border-bottom:4px solid var(--saffron)}
+.hero .in{padding-block:1.25rem 1.25rem}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:2rem}
+.kicker{font-size:.85rem;letter-spacing:.04em;opacity:.85;margin:0}
+.ghost{background:transparent;border:1px solid currentColor;color:inherit;border-radius:999px;padding:.2rem .85rem;font-size:.85rem;cursor:pointer}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:3.4rem;line-height:1.1;margin:.1rem 0 .4rem;text-wrap:balance}
+.lede{margin:0 0 1rem;font-size:.95rem;opacity:.92}
+.search{display:block;width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:.7rem .95rem;font:inherit;font-size:16px;background:var(--surface);color:var(--fg)}
+.search::placeholder{color:var(--muted)}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+
+.chips-wrap{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;padding-block:.65rem;max-width:640px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;white-space:nowrap;text-decoration:none;color:var(--fg);background:var(--chip);border-radius:999px;padding:.3rem .95rem;font-size:.92rem;font-weight:600}
+.chip[aria-current="true"]{background:var(--accent);color:var(--accent-fg)}
+
+main{padding-block:.5rem 7rem}
+.hint{margin:.9rem 0 0;font-size:.88rem;color:var(--muted)}
+section{scroll-margin-top:calc(4.2rem + env(safe-area-inset-top,0px));padding-top:1.25rem}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);position:relative;padding-bottom:.35rem;margin-bottom:.4rem}
+.sh::after{content:"";position:absolute;inset-inline-start:0;bottom:-2px;width:3.2rem;height:3px;background:var(--accent)}
+.sh h2{font-family:var(--font-display);font-weight:400;font-size:1.75rem;line-height:1.2;margin:0;text-wrap:balance}
+.sh .cnt{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.gt{font-size:.9rem;font-weight:700;color:var(--muted);margin:1.1rem 0 .1rem}
+.note{margin:.6rem 0 .2rem;padding:.55rem .8rem;background:var(--surface);border-radius:8px;font-size:.88rem;color:var(--muted)}
+ul{list-style:none;margin:0;padding:0}
+
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;column-gap:.65rem;padding:.55rem 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.th{width:44px;height:44px;border-radius:10px;background:var(--chip);color:var(--accent);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.th svg{width:24px;height:24px}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.nm{min-width:0}
+.t{display:block;font-weight:600;overflow-wrap:anywhere;line-height:1.35}
+.d{display:block;font-size:.78rem;line-height:1.4;color:var(--muted);margin-top:.1rem}
+.pr{display:grid;grid-template-columns:repeat(var(--n,1),3.3rem);gap:.25rem;text-align:center;font-variant-numeric:tabular-nums}
+.pb{position:relative;min-height:40px;border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:9px;cursor:pointer;padding:0}
+.pb b{font-weight:700;font-size:1.02rem}
+.pb.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.pb i{position:absolute;top:-7px;left:-5px;min-width:1.15rem;height:1.15rem;line-height:1.15rem;border-radius:999px;background:var(--saffron);color:#1a1300;font-size:.72rem;font-style:normal;font-weight:700}
+.pr .na{color:var(--muted);align-self:center}
+.pr .off{grid-column:1/-1;color:var(--muted);font-size:.85rem;font-weight:600}
+.offrow .t{color:var(--muted);text-decoration:line-through}
+.row.head{padding:.45rem 0 .25rem;border-bottom:1px solid var(--line)}
+.row.head .pr span{font-size:.78rem;color:var(--muted);font-weight:600}
+.empty{text-align:center;color:var(--muted);padding:2.5rem 0}
+.foot{margin:2rem 0 0;font-size:.82rem;color:var(--muted);text-align:center}
+
+.cartbar,.editbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line);padding-top:.6rem;padding-bottom:calc(.6rem + env(safe-area-inset-bottom,0px))}
+.cartbar .in,.editbar .in{display:block}
+.cb-btn{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-radius:12px;background:var(--accent);color:var(--accent-fg);padding:.8rem 1rem;font-size:1rem;font-weight:700;cursor:pointer}
+.cb-btn span{font-variant-numeric:tabular-nums}
+
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5)}
+.panel{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin-inline:auto;max-height:92%;overflow-y:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:1rem max(16px,env(safe-area-inset-right,0px)) calc(1.25rem + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.ph{display:flex;justify-content:space-between;align-items:center}
+.ph h2{font-family:var(--font-display);font-weight:400;font-size:1.7rem;margin:0}
+.x{border:0;background:var(--chip);color:var(--fg);width:2.4rem;height:2.4rem;border-radius:999px;font-size:1.4rem;line-height:1;cursor:pointer}
+.lines{margin:.4rem 0 0}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto 3.6rem;align-items:center;gap:.6rem;padding:.6rem 0;border-bottom:1px dashed var(--line)}
+.ln b{display:block;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.ln small{color:var(--muted);font-size:.8rem}
+.qc{display:flex;align-items:center;gap:.4rem}
+.qc button{width:2.2rem;height:2.2rem;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--fg);font-size:1.2rem;line-height:1;cursor:pointer}
+.qc span{min-width:1.3rem;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.lt{text-align:left;font-weight:700;font-variant-numeric:tabular-nums}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:.8rem 0;font-size:1.15rem;font-weight:700}
+.tot b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.form{display:grid;gap:.7rem}
+.form label,.seg legend{display:block;font-size:.88rem;font-weight:600;color:var(--muted)}
+.fld{display:block;width:100%;box-sizing:border-box;margin-top:.25rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);padding:.65rem .8rem;font:inherit;font-size:16px}
+textarea.fld{resize:vertical}
+.seg{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.seg legend{grid-column:1/-1;padding:0;margin-bottom:.25rem}
+.seg label{position:relative;display:block;color:var(--fg)}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;text-align:center;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:.6rem .4rem;font-weight:600}
+.seg input:checked+span{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.seg input:focus-visible+span{outline:3px solid var(--saffron);outline-offset:2px}
+.pay{margin-top:1rem;padding:.85rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.pay h3{margin:0 0 .2rem;font-size:1rem}
+.pay p{margin:0 0 .6rem;font-size:.88rem;color:var(--muted)}
+.paynum{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.paynum bdi{font-family:var(--font-display);font-size:1.7rem;letter-spacing:.04em;user-select:all;direction:ltr}
+.copy{border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:.35rem .9rem;font-weight:700;cursor:pointer}
+.err{margin:.8rem 0 0;color:var(--danger);font-weight:600}
+.send{display:block;margin-top:.9rem;text-align:center;text-decoration:none;background:var(--ok);color:#fff;border-radius:12px;padding:.85rem 1rem;font-size:1.05rem;font-weight:700}
+:root[data-theme="dark"] .send{color:#06210f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .send{color:#06210f}}
+.after{margin:.7rem 0 0;font-size:.88rem;color:var(--muted);text-align:center}
+
+.cfg{margin-top:1rem;padding:.8rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;display:grid;gap:.6rem}
+.cfg label{font-size:.85rem;font-weight:600;color:var(--muted)}
+.ein{display:block;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);padding:.5rem .6rem;font:inherit;font-size:16px}
+.erow{display:grid;gap:.45rem;padding:.7rem;margin-top:.5rem;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.erow .d-in{font-size:14px}
+.eprices{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:.5rem}
+.pl span{display:block;font-size:.75rem;color:var(--muted);font-weight:600}
+.eact{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.chk{display:flex;align-items:center;gap:.4rem;font-size:.9rem}
+.del{border:1px solid var(--line);background:transparent;color:var(--danger);border-radius:8px;padding:.3rem .8rem;cursor:pointer;font-weight:600}
+.del.sure{background:var(--danger);color:var(--accent-fg);border-color:var(--danger)}
+.addit{margin-top:.6rem;width:100%;border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:10px;padding:.6rem;font-weight:700;cursor:pointer}
+.ebtns{display:grid;grid-template-columns:2fr 1fr;gap:.5rem}
+.ebtns button{border:0;border-radius:12px;padding:.8rem 1rem;font-size:1rem;font-weight:700;cursor:pointer}
+#saveBtn{background:var(--ok);color:#fff}
+:root[data-theme="dark"] #saveBtn{color:#06210f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #saveBtn{color:#06210f}}
+#cancelBtn{background:var(--chip);color:var(--fg)}
+#saveBtn[disabled]{opacity:.6}
+.estat{margin:.5rem 0 0;font-size:.88rem;min-height:1.3rem}
+.estat.bad{color:var(--danger);font-weight:600}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="application/json" id="data">{"wa":"201038432093","cash":"01117466432","cashName":"اتصالات كاش","sections":[{"id":"sand","title":"السندوتشات","groups":[{"items":[{"k":"s0g0i0","n":"صاروخ شاورما","p":[140],"d":""},{"k":"s0g0i1","n":"سندوتش شاورما","p":[100],"d":""},{"k":"s0g0i2","n":"سندوتش استربس فريش","p":[90],"d":""},{"k":"s0g0i3","n":"سندوتش بانيه فريش","p":[90],"d":""},{"k":"s0g0i4","n":"سندوتش شيش طاووق","p":[80],"d":""},{"k":"s0g0i5","n":"سندوتش فاهيتا","p":[80],"d":""},{"k":"s0g0i6","n":"سندوتش كرسبي","p":[50],"d":""},{"k":"s0g0i7","n":"سندوتش كرانشي","p":[60],"d":""},{"k":"s0g0i8","n":"سندوتش برجر سوري","p":[60],"d":""},{"k":"s0g0i9","n":"سندوتش سجق","p":[60],"d":""},{"k":"s0g0i10","n":"برجر سادة كايزر","p":[55],"d":""},{"k":"s0g0i11","n":"برجر جبنة","p":[60],"d":""},{"k":"s0g0i12","n":"برجر بيض","p":[60],"d":""},{"k":"s0g0i13","n":"برجر ميكس","p":[70],"d":""},{"k":"s0g0i14","n":"برجر دوبل","p":[120],"d":""},{"k":"s0g0i15","n":"برجر تربل","p":[150],"d":""},{"k":"s0g0i16","n":"سندوتش بطاطس","p":[40],"d":""},{"k":"s0g0i17","n":"سندوتش بطاطس شيدر","p":[45],"d":""},{"k":"s0g0i18","n":"سندوتش بطاطس موزاريلا","p":[50],"d":""},{"k":"s0g0i19","n":"سندوتش بطاطس رومي","p":[50],"d":""}]}]},{"id":"crepe","title":"الكريب","groups":[{"items":[{"k":"s1g0i0","n":"كريب كوردن بلو","p":[110],"d":""},{"k":"s1g0i1","n":"كريب سوبر كرانشي","p":[130],"d":""},{"k":"s1g0i2","n":"كريب كونو وش جبنة","p":[140],"d":""},{"k":"s1g0i3","n":"كريب استربس فريش","p":[140],"d":""},{"k":"s1g0i4","n":"كريب استربس عادي","p":[95],"d":""},{"k":"s1g0i5","n":"كريب بانيه فريش","p":[140],"d":""},{"k":"s1g0i6","n":"كريب ميكس فراخ عادي","p":[130],"d":""},{"k":"s1g0i7","n":"كريب ميكس فراخ فريش","p":[150],"d":""},{"k":"s1g0i8","n":"كريب كرانشي","p":[100],"d":""},{"k":"s1g0i9","n":"كريب كرسبي","p":[90],"d":""},{"k":"s1g0i10","n":"كريب بانيه","p":[90],"d":""},{"k":"s1g0i11","n":"كريب شاورما","p":[120],"d":""},{"k":"s1g0i12","n":"كريب شيش طاووق","p":[110],"d":""},{"k":"s1g0i13","n":"كريب فاهيتا فراخ","p":[120],"d":""}],"title":"كريب فراخ"},{"items":[{"k":"s1g1i0","n":"كريب بيت العز","p":[170],"d":""},{"k":"s1g1i1","n":"كريب سجق","p":[85],"d":""},{"k":"s1g1i2","n":"كريب برجر","p":[85],"d":""},{"k":"s1g1i3","n":"كريب بسطرمة","p":[100],"d":""},{"k":"s1g1i4","n":"كريب ميكسيكان","p":[100],"d":""},{"k":"s1g1i5","n":"كريب ميكس لحوم","p":[130],"d":""},{"k":"s1g1i6","n":"كريب سوسيس","p":[100],"d":""}],"title":"كريب لحوم"},{"items":[{"k":"s1g2i0","n":"كريب ميكس جبن","p":[80],"d":""},{"k":"s1g2i1","n":"كريب بطاطس","p":[50],"d":""}],"title":"كريب ميكسات وجبن"},{"items":[{"k":"s1g3i0","n":"كريب جمبري","p":[160],"d":""}],"title":"كريب سي فود"},{"items":[{"k":"s1g4i0","n":"كريب نوتيلا","p":[50],"d":""}],"title":"كريب حلو"}]},{"id":"meals","title":"الوجبات","groups":[{"items":[{"k":"s2g0i0","n":"وجبة شاورما عربي","p":[130],"d":""},{"k":"s2g0i1","n":"وجبة شاورما عربي إكسترا","p":[140],"d":""},{"k":"s2g0i2","n":"وجبة عربي دوبل","p":[220],"d":""},{"k":"s2g0i3","n":"وجبة بانيه فريش 3 قطع","p":[150],"d":""},{"k":"s2g0i4","n":"وجبة بانيه فريش 5 قطع","p":[260],"d":""},{"k":"s2g0i5","n":"وجبة استربس فريش 3 قطع","p":[170],"d":""},{"k":"s2g0i6","n":"وجبة استربس فريش 5 قطع","p":[300],"d":""}]},{"items":[{"k":"s2g1i0","n":"فتة شاورما","p":[110,160],"d":""},{"k":"s2g1i1","n":"فتة زنجر","p":[100,140],"d":""},{"k":"s2g1i2","n":"فتة فاهيتا","p":[100,140],"d":""},{"k":"s2g1i3","n":"فتة استربس","p":[100,130],"d":""}],"title":"فتة","cols":["صغير","كبير"]}]},{"id":"pasta","title":"المكرونات","groups":[{"items":[{"k":"s3g0i0","n":"مكرونة سجق","p":[95,130],"d":""},{"k":"s3g0i1","n":"مكرونة أربياتا","p":[70,110],"d":""},{"k":"s3g0i2","n":"مكرونة هوت دوج","p":[90,130],"d":""},{"k":"s3g0i3","n":"مكرونة فاهيتا","p":[100,140],"d":""},{"k":"s3g0i4","n":"مكرونة بولونيز","p":[100,130],"d":""},{"k":"s3g0i5","n":"مكرونة نجرسكو","p":[100,130],"d":""},{"k":"s3g0i6","n":"مكرونة ألفريدو","p":[100,130],"d":""},{"k":"s3g0i7","n":"مكرونة بيت العز","p":[120,150],"d":""},{"k":"s3g0i8","n":"مكرونة ماك كوردن بلو","p":[110,140],"d":""},{"k":"s3g0i9","n":"مكرونة ماك استربس","p":[100,140],"d":""},{"k":"s3g0i10","n":"مكرونة جمبري","p":[160,200],"d":""},{"k":"s3g0i11","n":"مكرونة ميكس فراخ","p":[110,160],"d":""}],"cols":["صغير","كبير"]}]},{"id":"fateer","title":"الفطير الحادق","groups":[{"items":[{"k":"s4g0i0","n":"فطيرة سجق","p":[80,110,170],"d":""},{"k":"s4g0i1","n":"فطيرة سجق كيري","p":[100,130,190],"d":""},{"k":"s4g0i2","n":"فطيرة لحمة مفرومة","p":[90,130,180],"d":""},{"k":"s4g0i3","n":"فطيرة بسطرمة","p":[110,130,190],"d":""},{"k":"s4g0i4","n":"فطيرة بسطرمة كيري","p":[120,160,210],"d":""},{"k":"s4g0i5","n":"فطيرة سوسيس","p":[90,120,170],"d":""},{"k":"s4g0i6","n":"فطيرة تونة","p":[110,140,180],"d":""},{"k":"s4g0i7","n":"فطيرة ميكس لحوم","p":[110,160,210],"d":""},{"k":"s4g0i8","n":"فطيرة سلامي","p":[100,130,180],"d":""},{"k":"s4g0i9","n":"فطيرة سلامي رومي مدخن","p":[120,150,210],"d":""},{"k":"s4g0i10","n":"فطيرة مشروم","p":[90,110,160],"d":""},{"k":"s4g0i11","n":"فطيرة شاورما","p":[130,160,210],"d":""},{"k":"s4g0i12","n":"فطيرة ميكس فراخ عادي","p":[100,130,170],"d":""},{"k":"s4g0i13","n":"فطيرة ميكس فراخ فريش","p":[130,180,230],"d":""},{"k":"s4g0i14","n":"فطيرة فاهيتا فراخ","p":[110,150,190],"d":""},{"k":"s4g0i15","n":"فطيرة شيش","p":[110,150,190],"d":""},{"k":"s4g0i16","n":"فطيرة زنجر حار فريش","p":[120,160,210],"d":""},{"k":"s4g0i17","n":"فطيرة كرسبي فريش","p":[120,160,210],"d":""},{"k":"s4g0i18","n":"فطيرة جمبري","p":[null,210,260],"d":""},{"k":"s4g0i19","n":"فطيرة عشاق الجبن","p":[110,140,180],"d":""},{"k":"s4g0i20","n":"فطيرة رومي","p":[100,120,160],"d":""},{"k":"s4g0i21","n":"فطيرة بيت العز","p":[140,160,210],"d":""}],"cols":["صغير","وسط","كبير"]}]},{"id":"east","title":"بيتزا الركن الشرقي","groups":[{"items":[{"k":"s5g0i0","n":"بيتزا سجق","p":[90,130,170],"d":""},{"k":"s5g0i1","n":"بيتزا تونة","p":[110,150,210],"d":""},{"k":"s5g0i2","n":"بيتزا لحمة مفرومة","p":[90,130,180],"d":""},{"k":"s5g0i3","n":"بيتزا بسطرمة","p":[110,150,190],"d":""},{"k":"s5g0i4","n":"بيتزا سوسيس","p":[100,130,180],"d":""},{"k":"s5g0i5","n":"بيتزا مشروم","p":[90,130,160],"d":""},{"k":"s5g0i6","n":"بيتزا جمبري","p":[150,200,250],"d":""},{"k":"s5g0i7","n":"بيتزا شاورما","p":[130,160,200],"d":""},{"k":"s5g0i8","n":"بيتزا رومي","p":[90,110,150],"d":""},{"k":"s5g0i9","n":"بيتزا عشاق الجبن","p":[110,150,200],"d":""},{"k":"s5g0i10","n":"بيتزا ميكس لحوم","p":[110,160,210],"d":""},{"k":"s5g0i11","n":"بيتزا ميكس فراخ","p":[110,160,210],"d":""},{"k":"s5g0i12","n":"بيتزا سلامي","p":[110,160,210],"d":""},{"k":"s5g0i13","n":"بيتزا فراخ رانش","p":[110,160,210],"d":""},{"k":"s5g0i14","n":"بيتزا سلامي رومي مدخن","p":[110,160,210],"d":""},{"k":"s5g0i15","n":"بيتزا شيش طاووق","p":[110,160,210],"d":""},{"k":"s5g0i16","n":"بيتزا فاهيتا فراخ","p":[110,160,200],"d":""},{"k":"s5g0i17","n":"بيتزا زنجر حار فريش","p":[130,180,230],"d":""},{"k":"s5g0i18","n":"بيتزا كرسبي عادي","p":[110,160,200],"d":""},{"k":"s5g0i19","n":"بيتزا بانيه فريش","p":[130,180,230],"d":""},{"k":"s5g0i20","n":"بيتزا كرانشي فريش","p":[130,180,230],"d":""},{"k":"s5g0i21","n":"بيتزا استربس فريش","p":[130,180,230],"d":""},{"k":"s5g0i22","n":"بيتزا بيت العز","p":[120,180,220],"d":"شاورما + بانيه + كرانشي"}],"cols":["صغير","وسط","كبير"]}]},{"id":"italy","title":"بيتزا الركن الإيطالي","groups":[{"items":[{"k":"s6g0i0","n":"بيتزا مارجريتا","p":[80,100,130],"d":"صوص أحمر + موزاريلا"},{"k":"s6g0i1","n":"بيتزا خضار","p":[90,100,130],"d":"خضروات + صوص + موزاريلا"},{"k":"s6g0i2","n":"بيتزا عشاق الجبن","p":[100,140,180],"d":"رومي + شيدر + كيري + صوص + خضروات + موزاريلا"},{"k":"s6g0i3","n":"بيتزا لحمة مفرومة","p":[110,140,170],"d":"لحمة + صوص + خضروات + موزاريلا"},{"k":"s6g0i4","n":"بيتزا سجق","p":[110,140,170],"d":"سجق + صوص + خضروات + موزاريلا"},{"k":"s6g0i5","n":"بيتزا بسطرمة","p":[110,150,190],"d":"بسطرمة + صوص + خضروات + موزاريلا"},{"k":"s6g0i6","n":"بيتزا سوسيس","p":[90,120,160],"d":"سوسيس + صوص + خضروات + موزاريلا"},{"k":"s6g0i7","n":"بيتزا سلامي","p":[110,160,210],"d":"سلامي + صوص + خضروات + موزاريلا"},{"k":"s6g0i8","n":"بيتزا ميكس لحوم","p":[120,150,200],"d":"سجق + مفروم + بسطرمة + صوص + خضروات + موزاريلا"},{"k":"s6g0i9","n":"تشكن سوبريم","p":[120,150,200],"d":"مفروم + بسطرمة + سوسيس + مشروم + خضروات + موزاريلا"},{"k":"s6g0i10","n":"بيتزا فراخ","p":[110,150,190],"d":"فراخ + صوص + خضروات + موزاريلا"},{"k":"s6g0i11","n":"بيتزا ميكس فراخ","p":[110,160,210],"d":"شاورما + بانيه + كرسبي + صوص + خضروات + موزاريلا"},{"k":"s6g0i12","n":"بيتزا استربس باربكيو","p":[110,150,190],"d":"استربس + باربكيو + صوص + خضروات + موزاريلا"},{"k":"s6g0i13","n":"بيتزا فاهيتا فراخ","p":[120,160,200],"d":"فاهيتا + مشروم + صوص + خضروات + موزاريلا"},{"k":"s6g0i14","n":"بيتزا شاورما","p":[120,170,230],"d":"شاورما + صوص + خضروات + موزاريلا"},{"k":"s6g0i15","n":"بيتزا تشكن رانش","p":[110,130,190],"d":"فراخ + صوص رانش + خضروات + موزاريلا"},{"k":"s6g0i16","n":"بيتزا شيش طاووق","p":[120,150,190],"d":"شيش + صوص + خضروات + موزاريلا"},{"k":"s6g0i17","n":"بيتزا مشروم","p":[90,130,160],"d":"مشروم + صوص + خضروات + موزاريلا"},{"k":"s6g0i18","n":"بيتزا تونة قطع","p":[110,160,210],"d":"تونة قطع + صوص + خضروات + موزاريلا"},{"k":"s6g0i19","n":"بيتزا جمبري","p":[null,210,260],"d":""},{"k":"s6g0i20","n":"بيتزا بيت العز","p":[130,180,230],"d":"شاورما + بسطرمة + ميكس جبن + خضروات + موزاريلا"}],"cols":["صغير","وسط","كبير"]}]},{"id":"sweet","title":"الفطير الحلو","groups":[{"items":[{"k":"s7g0i0","n":"فطيرة بغاشة","p":[80,110],"d":""},{"k":"s7g0i1","n":"فطيرة سكر سادة","p":[60,90],"d":""},{"k":"s7g0i2","n":"فطيرة كاستر","p":[90,110],"d":""},{"k":"s7g0i3","n":"فطيرة بسبوسة وكنافة","p":[100,130],"d":""},{"k":"s7g0i4","n":"فطيرة بسبوسة وكريمة","p":[100,130],"d":""},{"k":"s7g0i5","n":"فطيرة قشطة وعسل","p":[110,130],"d":""},{"k":"s7g0i6","n":"فطيرة كاستر موز وتفاح","p":[120,140],"d":""},{"k":"s7g0i7","n":"فطيرة قشطة وعسل ومكسرات","p":[120,140],"d":""},{"k":"s7g0i8","n":"فطيرة ميكس شوكولاتة","p":[150,180],"d":""},{"k":"s7g0i9","n":"فطيرة شوكولاتة","p":[100,130],"d":""},{"k":"s7g0i10","n":"فطيرة شوكولاتة أوريو","p":[120,150],"d":""},{"k":"s7g0i11","n":"فطيرة لوتس","p":[100,120],"d":""}],"cols":["صغير","كبير"]}]},{"id":"grill","title":"ركن الفراخ الشواية","groups":[{"items":[{"k":"s8g0i0","n":"الفرخة شواية","p":[370],"d":""},{"k":"s8g0i1","n":"نص فرخة شواية","p":[180],"d":""},{"k":"s8g0i2","n":"ربع فرخة شواية صدر","p":[120],"d":""},{"k":"s8g0i3","n":"ربع فرخة شواية ورك","p":[100],"d":""}],"title":"فراخ شواية","note":"تقدم مع الوجبة: رز، بطاطس، تومية، عيش، مخلل، سلطة"},{"items":[{"k":"s8g1i0","n":"فرخة سادة","p":[350],"d":""},{"k":"s8g1i1","n":"نص فرخة سادة","p":[150],"d":""},{"k":"s8g1i2","n":"ربع فرخة سادة","p":[100],"d":""}],"title":"فراخ سادة بدون مقبلات"}]},{"id":"shawarma","title":"أوزان الشاورما","groups":[{"items":[{"k":"s9g0i0","n":"ربع كيلو شاورما","p":[180],"d":""},{"k":"s9g0i1","n":"نص كيلو شاورما","p":[350],"d":""},{"k":"s9g0i2","n":"كيلو شاورما","p":[550],"d":""}],"note":"تقدم مع بطاطس، تومية، مخلل، عيش"}]},{"id":"extras","title":"الإضافات","groups":[{"items":[{"k":"s10g0i0","n":"بطاطس","p":[10],"d":""},{"k":"s10g0i1","n":"موزاريلا","p":[20],"d":""},{"k":"s10g0i2","n":"شيدر","p":[15],"d":""},{"k":"s10g0i3","n":"رانش","p":[20],"d":""}]},{"items":[{"k":"s10g1i0","n":"فراخ","p":[30],"d":""},{"k":"s10g1i1","n":"لحمة","p":[40],"d":""},{"k":"s10g1i2","n":"جمبري","p":[50],"d":""},{"k":"s10g1i3","n":"موزاريلا","p":[30],"d":""}],"title":"إضافات البيتزا"}]},{"id":"sides","title":"المقبلات","groups":[{"items":[{"k":"s11g0i0","n":"تومية صغيرة","p":[10],"d":""},{"k":"s11g0i1","n":"تومية كبيرة","p":[20],"d":""},{"k":"s11g0i2","n":"طبق بطاطس صغير","p":[30],"d":""},{"k":"s11g0i3","n":"طبق بطاطس كبير","p":[40],"d":""},{"k":"s11g0i4","n":"عيش سوري","p":[5],"d":""},{"k":"s11g0i5","n":"عيش كريب","p":[10],"d":""},{"k":"s11g0i6","n":"سلطة كولسلو","p":[25],"d":""},{"k":"s11g0i7","n":"طحينة","p":[10],"d":""},{"k":"s11g0i8","n":"رز بسمتي","p":[40],"d":""},{"k":"s11g0i9","n":"علبة سلطة خضراء","p":[15],"d":""}]}]},{"id":"drinks","title":"المشروبات","groups":[{"items":[{"k":"s12g0i0","n":"مياه صغيرة","p":[10],"d":""},{"k":"s12g0i1","n":"مياه كبيرة","p":[15],"d":""},{"k":"s12g0i2","n":"كانز بيبسي","p":[25],"d":""},{"k":"s12g0i3","n":"كانز سفن","p":[25],"d":""},{"k":"s12g0i4","n":"كانز في كولا","p":[25],"d":""},{"k":"s12g0i5","n":"لتر بيبسي","p":[50],"d":""},{"k":"s12g0i6","n":"2 لتر بيبسي","p":[60],"d":""}]}]}]}</script>
+<script id="appjs">(function(){
+'use strict';
+var HEAD="<title>منيو مطعم العز</title>\n<meta name=\"claude:search\" content=\"منيو إلكتروني لمطعم العز بالعربية يتفتح من الموبايل، فيه الأصناف والأسعار بالجنيه، وتقدر تختار طلبك وتبعته على واتساب مع بيانات الدفع. صاحب المطعم يقدر يعدّل الأسعار من الصفحة نفسها. اسمه كمان قائمة طعام أو مينيو أو طلب أونلاين.\">\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Lalezar&display=swap\">";
+var RESET=':root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}';
+var D=JSON.parse(document.getElementById('data').textContent);
+var root=document.getElementById('root');
+var LS='alghaz-customer';
+
+var IC={
+ pizza:'<path d="M3 6c5-3 13-3 18 0L12 21 3 6z"/><circle cx="10" cy="9" r="1"/><circle cx="14.5" cy="10.5" r="1"/><circle cx="12" cy="14" r="1"/>',
+ burger:'<path d="M4 10c0-3 3.5-5 8-5s8 2 8 5z"/><path d="M4 13.5h16"/><path d="M5 17h14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/>',
+ wrap:'<path d="M4 8l16 4-16 4z"/><path d="M8 10l-1 4"/>',
+ cup:'<path d="M6 4h12l-1.5 16h-9z"/><path d="M6.5 9h11"/>',
+ plate:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>'
+};
+var SECICON={sand:'burger',crepe:'wrap',meals:'plate',pasta:'plate',fateer:'pizza',east:'pizza',italy:'pizza',sweet:'wrap',grill:'plate',shawarma:'wrap',extras:'plate',sides:'plate',drinks:'cup'};
+function icon(id){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[SECICON[id]||'plate']+'</svg>';}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function norm(s){return String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim();}
+function $(s,el){return (el||document).querySelector(s);}
+function $$(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));}
+function lsGet(){try{return JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){return {};}}
+function lsSet(o){try{localStorage.setItem(LS,JSON.stringify(o));}catch(e){}}
+function safeImg(u){return typeof u==='string'&&(u.indexOf('/_blob/')===0||u.indexOf('https://')===0);}
+
+var SHELL=[
+'<div class="app" dir="rtl" lang="ar">',
+'<header class="hero"><div class="in">',
+'<div class="toprow"><p class="kicker">منيو المطعم</p></div>',
+'<h1>مطعم العز</h1>',
+'<p class="lede">شاورما · بيتزا · فطير · كريب · مكرونة · فراخ شواية</p>',
+'<input id="q" class="search" type="search" placeholder="ابحث عن صنف…" aria-label="ابحث في المنيو" autocomplete="off">',
+'</div></header>',
+'<div class="chips-wrap" id="chipsWrap"><nav class="chips" id="chips" aria-label="أقسام المنيو"></nav></div>',
+'<main class="in">',
+'<p class="hint" id="hint">اضغط على السعر عشان تضيف الصنف لطلبك.</p>',
+'<div id="menu"></div>',
+'<p id="empty" class="empty" hidden>مفيش صنف بالاسم ده. جرّب كلمة تانية.</p>',
+'<p class="foot">الأسعار بالجنيه المصري</p>',
+'</main></div>',
+'<div class="cartbar" id="cartbar" hidden><div class="in"><button type="button" class="cb-btn" id="openCart"><span id="cbCount"></span><b>عرض الطلب وإرساله</b><span id="cbTotal"></span></button></div></div>',
+'',
+'<div class="sheet" id="sheet" hidden></div>'
+].join('\n');
+root.innerHTML=SHELL;
+
+var IDX={}, cart={}, seq=0, sheetOpen=false, editing=false, W=null, canEdit=false, artifactNS=null;
+
+/* ---------- customer menu ---------- */
+function priceCells(it,g,sec){
+  var n=it.p.length, out='';
+  if(it.off) return '<div class="pr" style="--n:'+n+'"><span class="off">غير متاح</span></div>';
+  it.p.forEach(function(v,j){
+    if(v==null){ out+='<span class="na">—</span>'; return; }
+    var key=it.k+'_'+j, q=cart[key]?cart[key].q:0;
+    var lab='أضف '+it.n+(g.cols?' '+g.cols[j]:'')+' بسعر '+v+' جنيه';
+    out+='<button type="button" class="pb'+(q?' on':'')+'" data-key="'+esc(key)+'" aria-label="'+esc(lab)+'"><b>'+v+'</b>'+(q?'<i>'+q+'</i>':'')+'</button>';
+  });
+  return '<div class="pr" style="--n:'+n+'">'+out+'</div>';
+}
+function rowHtml(it,g,sec){
+  var th=safeImg(it.img)?'<img src="'+esc(it.img)+'" alt="" loading="lazy">':icon(sec.id);
+  var q=norm(sec.title+' '+it.n+' '+(it.d||''));
+  return '<li class="row'+(it.off?' offrow':'')+'" data-q="'+esc(q)+'"><div class="th">'+th+'</div><div class="nm"><span class="t">'+esc(it.n)+'</span>'+
+    (it.d?'<span class="d">'+esc(it.d)+'</span>':'')+'</div>'+priceCells(it,g,sec)+'</li>';
+}
+function renderMenu(){
+  IDX={};
+  var chips='', html='';
+  D.sections.forEach(function(sec){
+    var total=0, body='';
+    sec.groups.forEach(function(g){
+      var live=g.items.filter(function(it){return !it.off;}).length;
+      total+=live;
+      body+='<div class="grp">';
+      if(g.title) body+='<h3 class="gt">'+esc(g.title)+'</h3>';
+      if(g.note) body+='<p class="note">'+esc(g.note)+'</p>';
+      body+='<ul>';
+      if(g.cols){
+        body+='<li class="row head" aria-hidden="true"><span></span><span></span><div class="pr" style="--n:'+g.cols.length+'">'+g.cols.map(function(c){return '<span>'+esc(c)+'</span>';}).join('')+'</div></li>';
+      }
+      g.items.forEach(function(it){IDX[it.k]={it:it,g:g,sec:sec};body+=rowHtml(it,g,sec);});
+      body+='</ul></div>';
+    });
+    chips+='<a class="chip" href="#'+sec.id+'" data-t="'+sec.id+'">'+esc(sec.title.replace('بيتزا ','').replace('أوزان ','').replace('ركن ',''))+'</a>';
+    html+='<section id="'+sec.id+'"><div class="sh"><h2>'+esc(sec.title)+'</h2><span class="cnt">'+total+' صنف</span></div>'+body+'</section>';
+  });
+  $('#chips').innerHTML=chips;
+  $('#menu').innerHTML=html;
+}
+function filter(){
+  var q=norm($('#q').value), any=false;
+  $$('#menu section').forEach(function(sec){
+    var secAny=false;
+    $$('.grp',sec).forEach(function(g){
+      var gAny=false;
+      $$('li.row[data-q]',g).forEach(function(li){
+        var show=!q||li.getAttribute('data-q').indexOf(q)>-1;
+        li.hidden=!show; if(show) gAny=true;
+      });
+      g.hidden=!gAny; if(gAny) secAny=true;
+    });
+    sec.hidden=!secAny; if(secAny) any=true;
+  });
+  $('#empty').hidden=any;
+  $('#chipsWrap').hidden=!!q;
+}
+var lastChip=null;
+function setActive(){
+  if(editing) return;
+  var cur=null, line=$('#chipsWrap').offsetHeight+40;
+  $$('#menu section:not([hidden])').forEach(function(s){ if(s.getBoundingClientRect().top<=line) cur=s.id; });
+  $$('.chip').forEach(function(c){
+    if(c.getAttribute('data-t')===cur) c.setAttribute('aria-current','true'); else c.removeAttribute('aria-current');
+  });
+  var act=$('.chip[aria-current="true"]');
+  if(act && act.getAttribute('data-t')!==lastChip){
+    lastChip=act.getAttribute('data-t');
+    var box=$('#chips'), target=act.offsetLeft-(box.clientWidth-act.offsetWidth)/2;
+    try{ box.scrollTo({left:target,behavior:'smooth'}); }catch(e){ box.scrollLeft=target; }
+  }
+}
+
+/* ---------- cart ---------- */
+function cartLines(){return Object.keys(cart).map(function(k){return cart[k];}).sort(function(a,b){return a.ord-b.ord;});}
+function cartTotal(){return cartLines().reduce(function(s,c){return s+c.price*c.q;},0);}
+function cartCount(){return cartLines().reduce(function(s,c){return s+c.q;},0);}
+function refreshButtons(){
+  $$('.pb').forEach(function(b){
+    var c=cart[b.getAttribute('data-key')], q=c?c.q:0, badge=$('i',b);
+    b.classList.toggle('on',!!q);
+    if(q){ if(!badge){badge=document.createElement('i');b.appendChild(badge);} badge.textContent=q; }
+    else if(badge){ b.removeChild(badge); }
+  });
+}
+function cartBar(){
+  var n=cartCount();
+  $('#cartbar').hidden=editing||n===0;
+  $('#cbCount').textContent=n+(n===1?' صنف':' أصناف');
+  $('#cbTotal').textContent=cartTotal()+' ج';
+}
+function sync(){ refreshButtons(); cartBar(); if(sheetOpen) renderLines(); }
+function addToCart(key){
+  var p=key.split('_'), k=p[0], j=+p[1], ref=IDX[k];
+  if(!ref||ref.it.off) return;
+  var v=ref.it.p[j]; if(v==null) return;
+  if(cart[key]) cart[key].q++;
+  else cart[key]={key:key,name:ref.it.n,size:ref.g.cols?ref.g.cols[j]:'',price:v,q:1,ord:++seq};
+  sync();
+}
+function changeQty(key,d){
+  var c=cart[key]; if(!c) return;
+  c.q+=d; if(c.q<=0) delete cart[key];
+  sync();
+  if(sheetOpen && cartCount()===0) closeSheet();
+}
+
+/* ---------- order sheet ---------- */
+function lineLabel(c){return c.name+(c.size?' ('+c.size+')':'');}
+function renderLines(){
+  $('#lines').innerHTML=cartLines().map(function(c){
+    return '<div class="ln"><div><b>'+esc(lineLabel(c))+'</b><small>'+c.price+' ج للواحد</small></div>'+
+      '<div class="qc"><button type="button" data-q="-1" data-key="'+esc(c.key)+'" aria-label="قلّل">−</button><span>'+c.q+'</span><button type="button" data-q="1" data-key="'+esc(c.key)+'" aria-label="زوّد">+</button></div>'+
+      '<span class="lt">'+(c.price*c.q)+' ج</span></div>';
+  }).join('');
+  $('#totv').textContent=cartTotal()+' جنيه';
+  updatePay(); updateSend();
+}
+function val(id){var e=$('#'+id);return e?e.value.trim():'';}
+function mode(){var e=$('input[name="mode"]:checked');return e?e.value:'delivery';}
+function paym(){var e=$('input[name="pay"]:checked');return e?e.value:'wallet';}
+function updatePay(){
+  var w=paym()==='wallet';
+  $('#pay').hidden=!w;
+  $('#payAmt').textContent=cartTotal();
+  $('#addrWrap').hidden=mode()!=='delivery';
+}
+function buildMsg(){
+  var L=['طلب جديد من منيو مطعم العز',''];
+  L.push('الاسم: '+val('fName'));
+  L.push('الموبايل: '+val('fPhone'));
+  if(mode()==='delivery'){ L.push('النوع: توصيل'); L.push('العنوان: '+val('fAddr')); }
+  else L.push('النوع: استلام من المطعم');
+  L.push('','الأصناف:');
+  cartLines().forEach(function(c,i){ L.push((i+1)+') '+c.q+' × '+lineLabel(c)+' = '+(c.price*c.q)+' جنيه'); });
+  L.push('','الإجمالي: '+cartTotal()+' جنيه'+(mode()==='delivery'?' (بدون رسوم التوصيل)':''));
+  L.push('الدفع: '+(paym()==='wallet'?D.cashName+' على الرقم '+D.cash:'كاش عند الاستلام'));
+  if(val('fNote')) L.push('ملاحظات: '+val('fNote'));
+  return L.join('\n');
+}
+function updateSend(){
+  $('#sendA').setAttribute('href','https://wa.me/'+D.wa+'?text='+encodeURIComponent(buildMsg()));
+}
+function saveFields(){lsSet({name:val('fName'),phone:val('fPhone'),addr:val('fAddr')});}
+function openSheet(){
+  if(!cartCount()) return;
+  var s=lsGet();
+  var sh=$('#sheet');
+  sh.innerHTML=
+'<div class="panel" role="dialog" aria-modal="true" aria-label="طلبك">'+
+'<div class="ph"><h2>طلبك</h2><button type="button" class="x" id="closeSheet" aria-label="إغلاق">×</button></div>'+
+'<div class="lines" id="lines"></div>'+
+'<div class="tot"><span>الإجمالي</span><b id="totv"></b></div>'+
+'<div class="form">'+
+'<fieldset class="seg"><legend>طريقة الاستلام</legend><label><input type="radio" name="mode" value="delivery" checked><span>توصيل</span></label><label><input type="radio" name="mode" value="pickup"><span>استلام من المطعم</span></label></fieldset>'+
+'<label for="fName">الاسم<input id="fName" class="fld" autocomplete="name"></label>'+
+'<label for="fPhone">رقم موبايلك<input id="fPhone" class="fld" type="tel" inputmode="tel" autocomplete="tel"></label>'+
+'<label for="fAddr" id="addrWrap">العنوان بالتفصيل<textarea id="fAddr" class="fld" rows="2" autocomplete="street-address"></textarea></label>'+
+'<label for="fNote">ملاحظات (اختياري)<textarea id="fNote" class="fld" rows="2"></textarea></label>'+
+'<fieldset class="seg"><legend>طريقة الدفع</legend><label><input type="radio" name="pay" value="wallet" checked><span>'+esc(D.cashName)+'</span></label><label><input type="radio" name="pay" value="cod"><span>كاش عند الاستلام</span></label></fieldset>'+
+'</div>'+
+'<div class="pay" id="pay"><h3>الدفع بـ'+esc(D.cashName)+'</h3><p>حوّل <b id="payAmt"></b> جنيه على الرقم ده، وابعت صورة التحويل في محادثة واتساب بعد الطلب.</p>'+
+'<div class="paynum"><bdi id="cashNum" dir="ltr">'+esc(D.cash)+'</bdi><button type="button" class="copy" id="copyBtn">نسخ الرقم</button></div></div>'+
+'<p class="err" id="err" role="alert" hidden></p>'+
+'<a class="send" id="sendA" href="#" target="_blank" rel="noopener">إرسال الطلب على واتساب</a>'+
+'<p class="after">هيفتح واتساب برسالة جاهزة. لازم تضغط إرسال هناك عشان الطلب يوصل للمطعم.</p>'+
+'</div>';
+  sh.hidden=false; sheetOpen=true;
+  document.body.style.overflow='hidden';
+  $('#fName').value=s.name||''; $('#fPhone').value=s.phone||''; $('#fAddr').value=s.addr||'';
+  renderLines();
+  $('#closeSheet').focus();
+}
+function closeSheet(){
+  var sh=$('#sheet'); sh.hidden=true; sh.innerHTML=''; sheetOpen=false;
+  document.body.style.overflow='';
+}
+function showErr(m){var e=$('#err');e.textContent=m;e.hidden=false;}
+function copyNum(btn){
+  var done=function(){btn.textContent='تم النسخ';setTimeout(function(){btn.textContent='نسخ الرقم';},1800);};
+  var fallback=function(){
+    try{var r=document.createRange();r.selectNodeContents($('#cashNum'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='اضغط نسخ من القائمة';}catch(e){}
+  };
+  try{ navigator.clipboard.writeText(D.cash).then(done,fallback); }catch(e){ fallback(); }
+}
+
+/* ---------- owner editing ---------- */
+function newKey(){return 'n'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function eRow(it,g,si,gi,ii){
+  var n=it.p.length, pc='';
+  it.p.forEach(function(v,j){
+    pc+='<label class="pl"><span>'+esc(g.cols?g.cols[j]:'السعر')+'</span><input class="ein pi" type="number" inputmode="numeric" min="0" step="1" data-j="'+j+'" value="'+(v==null?'':v)+'"></label>';
+  });
+  return '<div class="erow" data-s="'+si+'" data-g="'+gi+'" data-i="'+ii+'">'+
+    '<input class="ein nm-in" value="'+esc(it.n)+'" aria-label="اسم الصنف">'+
+    '<input class="ein d-in" value="'+esc(it.d||'')+'" placeholder="الوصف (اختياري)" aria-label="وصف الصنف">'+
+    '<div class="eprices" style="--n:'+n+'">'+pc+'</div>'+
+    '<div class="eact"><label class="chk"><input type="checkbox" class="av"'+(it.off?'':' checked')+'> متاح</label><button type="button" class="del">حذف الصنف</button></div></div>';
+}
+function renderEditor(){
+  var h='<div class="cfg"><div><label for="cWa">رقم واتساب استلام الطلبات</label><input id="cWa" class="ein" type="tel" inputmode="tel" value="'+esc(D.wa?'0'+D.wa.slice(2):'')+'"></div>'+
+    '<div><label for="cCash">رقم '+esc(D.cashName)+'</label><input id="cCash" class="ein" type="tel" inputmode="tel" value="'+esc(D.cash)+'"></div></div>';
+  W.sections.forEach(function(sec,si){
+    h+='<section id="e'+si+'"><div class="sh"><h2>'+esc(sec.title)+'</h2></div>';
+    sec.groups.forEach(function(g,gi){
+      if(g.title) h+='<h3 class="gt">'+esc(g.title)+'</h3>';
+      g.items.forEach(function(it,ii){h+=eRow(it,g,si,gi,ii);});
+      h+='<button type="button" class="addit" data-s="'+si+'" data-g="'+gi+'">+ إضافة صنف</button>';
+    });
+    h+='</section>';
+  });
+  $('#menu').innerHTML=h;
+}
+function enterEdit(){
+  editing=true; W=clone(D);
+  document.body.classList.add('editing');
+  $('#hint').textContent='غيّر الأسعار أو الأسماء، وبعدين اضغط "حفظ التعديلات". العملاء هيشوفوا التغيير بعد الحفظ.';
+  $('#chipsWrap').hidden=true; $('#q').hidden=true; $('#editBtn').hidden=true;
+  $('#editbar').hidden=false; $('#cartbar').hidden=true; $('#estat').textContent=''; $('#estat').className='estat';
+  var y=window.scrollY; renderEditor(); window.scrollTo(0,0);
+}
+function leaveEdit(){
+  editing=false; W=null;
+  $('#hint').textContent='اضغط على السعر عشان تضيف الصنف لطلبك.';
+  $('#chipsWrap').hidden=false; $('#q').hidden=false; $('#editBtn').hidden=!canEdit;
+  $('#editbar').hidden=true;
+  renderMenu(); filter(); cartBar(); setActive();
+}
+function normPhoneIntl(s){
+  var d=String(s).replace(/\D/g,'');
+  if(d.indexOf('00')===0) d=d.slice(2);
+  if(d.charAt(0)==='0') d='20'+d.slice(1);
+  return d;
+}
+function estat(m,bad){var e=$('#estat');e.textContent=m;e.className='estat'+(bad?' bad':'');}
+function buildDoc(data){
+  var css=document.getElementById('appcss').textContent;
+  var js=document.getElementById('appjs').textContent;
+  var json=JSON.stringify(data).replace(/</g,'\\u003c');
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+RESET+'</style></head><body>'+
+    HEAD+'\n<style id="appcss">'+css+'</style>\n<div id="root"></div>\n<script type="application/json" id="data">'+json+'<\/script>\n<script id="appjs">'+js+'<\/script>\n</body></html>';
+}
+async function save(){
+  var wa=normPhoneIntl($('#cWa').value), cash=$('#cCash').value.replace(/\s/g,'');
+  if(wa.length<11){ estat('رقم الواتساب مش مظبوط.',true); $('#cWa').focus(); return; }
+  if(cash.replace(/\D/g,'').length<10){ estat('رقم '+D.cashName+' مش مظبوط.',true); $('#cCash').focus(); return; }
+  for(var si=0;si<W.sections.length;si++){
+    var gs=W.sections[si].groups;
+    for(var gi=0;gi<gs.length;gi++){
+      for(var ii=0;ii<gs[gi].items.length;ii++){
+        var it=gs[gi].items[ii];
+        it.n=String(it.n||'').trim();
+        if(!it.n){ estat('فيه صنف من غير اسم في قسم "'+W.sections[si].title+'".',true); var r=$('.erow[data-s="'+si+'"][data-g="'+gi+'"][data-i="'+ii+'"] .nm-in'); if(r) r.focus(); return; }
+        if(!it.off && it.p.every(function(v){return v==null;})){ estat('الصنف "'+it.n+'" محتاج سعر، أو علّمه "غير متاح".',true); return; }
+      }
+    }
+  }
+  W.wa=wa; W.cash=cash;
+  if(!artifactNS){ estat('الحفظ مش متاح هنا.',true); return; }
+  var btn=$('#saveBtn'); btn.disabled=true; estat('بيتحفظ…',false);
+  try{
+    await artifactNS.publish(buildDoc(W));
+    estat('اتحفظ.',false);
+  }catch(e){
+    btn.disabled=false;
+    var c=e&&e.code;
+    if(c==='conflict') estat('حد غيّر المنيو قبلك. الصفحة هتتحدّث، راجع تعديلاتك وحاول تاني.',true);
+    else if(c==='not_writer'||c==='not_granted'||c==='not_declared') estat('معندكش صلاحية تعديل على الصفحة دي.',true);
+    else if(c==='too_large') estat('حجم الصفحة كبير، قلّل الأصناف.',true);
+    else estat('مقدرتش أحفظ، جرّب تاني.',true);
+  }
+}
+function pathItem(row){return W.sections[+row.getAttribute('data-s')].groups[+row.getAttribute('data-g')].items[+row.getAttribute('data-i')];}
+
+/* ---------- events ---------- */
+$('#q').addEventListener('input',function(){filter();setActive();});
+$('#chips').addEventListener('click',function(e){
+  var a=e.target.closest('a.chip'); if(!a) return;
+  e.preventDefault();
+  var s=document.getElementById(a.getAttribute('data-t'));
+  if(s) s.scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('#menu').addEventListener('click',function(e){
+  if(!editing){
+    var b=e.target.closest('.pb'); if(b) addToCart(b.getAttribute('data-key'));
+    return;
+  }
+  var add=e.target.closest('.addit');
+  if(add){
+    var g=W.sections[+add.getAttribute('data-s')].groups[+add.getAttribute('data-g')];
+    g.items.push({k:newKey(),n:'صنف جديد',p:(g.cols?g.cols:[0]).map(function(){return null;}),d:''});
+    var y=window.scrollY; renderEditor(); window.scrollTo(0,y);
+    var rows=$$('.erow[data-s="'+add.getAttribute('data-s')+'"][data-g="'+add.getAttribute('data-g')+'"]');
+    var last=rows[rows.length-1]; if(last){var f=$('.nm-in',last); f.focus(); f.select(); }
+    return;
+  }
+  var del=e.target.closest('.del');
+  if(del){
+    var row=del.closest('.erow');
+    if(!del.classList.contains('sure')){
+      del.classList.add('sure'); del.textContent='اضغط تاني للتأكيد';
+      setTimeout(function(){ if(del.isConnected){del.classList.remove('sure');del.textContent='حذف الصنف';} },4000);
+      return;
+    }
+    var gg=W.sections[+row.getAttribute('data-s')].groups[+row.getAttribute('data-g')];
+    gg.items.splice(+row.getAttribute('data-i'),1);
+    var y2=window.scrollY; renderEditor(); window.scrollTo(0,y2);
+  }
+});
+$('#menu').addEventListener('input',function(e){
+  if(!editing) return;
+  var row=e.target.closest('.erow'); if(!row) return;
+  var it=pathItem(row), t=e.target;
+  if(t.classList.contains('nm-in')) it.n=t.value;
+  else if(t.classList.contains('d-in')) it.d=t.value;
+  else if(t.classList.contains('pi')){ var v=t.value.trim(); it.p[+t.getAttribute('data-j')]=(v===''||isNaN(+v)||+v<0)?null:Math.round(+v); }
+  else if(t.classList.contains('av')) it.off=!t.checked;
+});
+$('#openCart').addEventListener('click',openSheet);
+$('#sheet').addEventListener('click',function(e){
+  if(e.target===this){ closeSheet(); return; }
+  var q=e.target.closest('.qc button'); if(q){ changeQty(q.getAttribute('data-key'),+q.getAttribute('data-q')); return; }
+  if(e.target.closest('#closeSheet')){ closeSheet(); return; }
+  if(e.target.closest('#copyBtn')){ copyNum(e.target.closest('#copyBtn')); return; }
+  var a=e.target.closest('#sendA');
+  if(a){
+    var m;
+    if(!val('fName')) m='اكتب اسمك.';
+    else if(val('fPhone').replace(/\D/g,'').length<10) m='اكتب رقم موبايلك صح.';
+    else if(mode()==='delivery' && !val('fAddr')) m='اكتب العنوان.';
+    if(m){ e.preventDefault(); showErr(m); return; }
+    $('#err').hidden=true; saveFields(); updateSend();
+  }
+});
+$('#sheet').addEventListener('input',function(){saveFields();updateSend();});
+$('#sheet').addEventListener('change',function(){updatePay();updateSend();});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sheetOpen) closeSheet(); });
+var tick=false;
+window.addEventListener('scroll',function(){
+  if(tick) return; tick=true;
+  requestAnimationFrame(function(){tick=false;setActive();});
+},{passive:true});
+
+renderMenu(); setActive();
+
+/* owner check: the edit button appears only for people who can publish this page */
+})();
+</script>
+</body>
+</html>
